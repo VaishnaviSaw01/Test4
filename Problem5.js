@@ -4,7 +4,7 @@ const mongoose = require("mongoose");
 const app = express();
 app.use(express.json());
 
-mongoose.connect("mongodb+srv://test4:Vaish1234@cluster0.62kbdmb.mongodb.net/test4?retryWrites=true&w=majority")
+mongoose.connect(process.env.MONGO_URI || "mongodb://localhost:27017/test4")
 .then(() => console.log("MongoDB Connected Successfully"))
 .catch(err => console.log("Connection Error:", err));
 
